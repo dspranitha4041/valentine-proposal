@@ -1,0 +1,125 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #ff5f9e, #ffc1cc, #ff8fb1);
+  background-size: 300% 300%;
+  animation: bgGlow 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+}
+
+/* Soft glowing background animation */
+@keyframes bgGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- MAIN CARD ---------- */
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255, 0, 100, 0.5);
+  position: relative;
+  z-index: 10;
+  max-width: 520px;
+  width: 90%;
+}
+
+/* ---------- HIDE SECTIONS ---------- */
+.hidden {
+  display: none;
+}
+
+/* ---------- HEADINGS ---------- */
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 48px;
+  color: #ff2f6e;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  padding: 14px 32px;
+  margin: 10px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+#yesBtn {
+  background: #ff2f6e;
+  color: white;
+}
+
+#noBtn {
+  background: #555;
+  color: white;
+}
+
+/* ---------- SLIDESHOW IMAGE ---------- */
+#slideshow {
+  width: 300px;
+  height: 380px;
+  border-radius: 30px;
+  object-fit: cover;
+  margin-top: 20px;
+  border: 4px solid #ff9a9e;
+  box-shadow:
+    0 0 25px rgba(255, 105, 180, 0.6),
+    0 20px 40px rgba(255, 0, 100, 0.4);
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- FLOATING EMOJIS ---------- */
+.love-emoji {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 100, 0.4));
+}
+
+/* ---------- MOBILE FIX ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 38px;
+  }
+
+  p, h2 {
+    font-size: 18px;
+  }
+
+  #slideshow {
+    width: 260px;
+    height: 330px;
+  }
+}
